@@ -71,3 +71,47 @@ sns.barplot(
 )
 
 st.pyplot(fig3)
+# Active vs Inactive Customers
+
+active_churn = df.groupby(
+    'IsActiveMember'
+)['Exited'].mean()*100
+
+st.subheader("Active vs Inactive Customer Churn")
+
+fig4, ax4 = plt.subplots()
+
+sns.barplot(
+    x=active_churn.index,
+    y=active_churn.values,
+    ax=ax4
+)
+
+st.pyplot(fig4)
+
+# Credit Score Churn
+
+bins2 = [300,580,700,900]
+labels2 = ['Low','Medium','High']
+
+df['CreditBand'] = pd.cut(
+    df['CreditScore'],
+    bins=bins2,
+    labels=labels2
+)
+
+credit_churn = df.groupby(
+    'CreditBand'
+)['Exited'].mean()*100
+
+st.subheader("Credit Score-wise Churn")
+
+fig5, ax5 = plt.subplots()
+
+sns.barplot(
+    x=credit_churn.index,
+    y=credit_churn.values,
+    ax=ax5
+)
+
+st.pyplot(fig5)
